@@ -1,0 +1,13 @@
+from machine import ADC, Pin
+from time import sleep, ticks_us, ticks_diff
+
+sensor = ADC(Pin(26))
+start_time = ticks_us()
+
+while True:
+    value = sensor.read_u16() >> 4
+    value_time = ticks_diff(ticks_us(), start_time)
+
+    print(value, value_time, sep=";")
+
+    sleep(0.01)
